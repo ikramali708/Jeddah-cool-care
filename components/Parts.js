@@ -29,6 +29,7 @@ export function SectionHead({ eyebrow, title, subtitle, light = false, center = 
       <h2 className={`mt-2 text-[1.65rem] font-extrabold leading-tight tracking-tight sm:text-4xl ${light ? "text-white" : "text-ink"}`}>
         {title}
       </h2>
+      <span className={`section-bar ${center ? "mx-auto" : ""}`} aria-hidden="true" />
       {subtitle && <p className={`mt-3 text-base leading-relaxed ${light ? "text-white/70" : "text-slate-600"}`}>{subtitle}</p>}
     </div>
   );
@@ -37,13 +38,16 @@ export function SectionHead({ eyebrow, title, subtitle, light = false, center = 
 export function ServiceCard({ lang, service, moreLabel }) {
   const c = service[lang];
   return (
-    <Link href={`/${lang}/services/${service.slug}`} className="card card-hover group flex flex-col p-6">
-      <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-ice/25 to-sky/25 text-sky">
+    <Link href={`/${lang}/services/${service.slug}`} className="card card-hover reveal group flex p-6 max-sm:items-center max-sm:gap-4 max-sm:p-4 sm:flex-col">
+      <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-ice/25 to-sky/25 text-sky max-sm:h-12 max-sm:w-12">
         <ServiceIcon name={service.icon} width={28} height={28} />
       </span>
-      <h3 className="mt-5 text-lg font-extrabold leading-snug">{c.title}</h3>
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{c.short}</p>
-      <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-sky">
+      <div className="flex min-w-0 flex-1 flex-col">
+        <h3 className="text-lg font-extrabold leading-snug max-sm:text-[1.02rem] sm:mt-5">{c.title}</h3>
+        <p className="mt-1 flex-1 text-sm leading-relaxed text-slate-600 max-sm:line-clamp-2 sm:mt-2">{c.short}</p>
+      </div>
+      <ArrowIcon width={20} height={20} className="shrink-0 text-sky sm:hidden rtl:rotate-180" />
+      <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-sky max-sm:hidden">
         {moreLabel}
         <ArrowIcon width={18} height={18} className="transition group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
       </span>

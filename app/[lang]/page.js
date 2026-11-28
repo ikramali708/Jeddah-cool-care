@@ -6,7 +6,9 @@ import { ui, hasLocale, pick } from "@/lib/i18n";
 import { site, services, areas, reviews, waLink, telLink } from "@/lib/site";
 import { faqJsonLd } from "@/lib/seo";
 import { Snowfall, SectionHead, ServiceCard, Faq } from "@/components/Parts";
-import { PhoneIcon, WhatsAppIcon, ArrowIcon, StarIcon, PinIcon, ServiceIcon } from "@/components/Icons";
+import { PhoneIcon, WhatsAppIcon, ArrowIcon, StarIcon, PinIcon, ServiceIcon, ClockIcon, CheckIcon } from "@/components/Icons";
+
+const trustIcons = [ClockIcon, CheckIcon, (p) => <ServiceIcon name="install" {...p} />, StarIcon];
 
 export default async function Home({ params }) {
   const { lang } = await params;
@@ -27,7 +29,7 @@ export default async function Home({ params }) {
       <section className="hero-bg relative overflow-hidden text-white">
         <div className="grid-lines absolute inset-0" aria-hidden="true" />
         <Snowfall />
-        <div className="container-x relative grid items-center gap-10 pb-14 pt-8 sm:py-24 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="container-x relative grid items-center gap-8 pb-12 pt-7 sm:gap-10 sm:py-24 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
             <span className="rise inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm font-semibold text-ice">
               <PinIcon width={16} height={16} />
@@ -39,7 +41,7 @@ export default async function Home({ params }) {
             <p className="rise-3 mt-5 max-w-xl text-lg leading-relaxed text-white/75">{t.hero.subtitle}</p>
 
             <div className="rise-3 mt-7 grid grid-cols-2 gap-3 sm:mt-8 sm:flex sm:flex-wrap">
-              <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-wa">
+              <a href={wa} target="_blank" rel="noopener noreferrer" title={t.contactWhatsapp} className="btn btn-wa">
                 <WhatsAppIcon width={20} height={20} />
                 {t.getQuote}
               </a>
@@ -59,7 +61,7 @@ export default async function Home({ params }) {
             </ul>
           </div>
 
-          <div className="order-first lg:order-none lg:-mt-10">
+          <div className="lg:order-none lg:-mt-10">
             <HeroVisual lang={lang} />
           </div>
         </div>
@@ -68,45 +70,46 @@ export default async function Home({ params }) {
       {/* ---------------- TRUST BAR ---------------- */}
       <section className="relative z-10 -mt-8">
         <div className="container-x">
-          <div className="card grid gap-px overflow-hidden bg-line shadow-xl shadow-sky/10 sm:grid-cols-2 lg:grid-cols-4">
-            {t.trust.map((x) => (
-              <div key={x.t} className="bg-white p-5 text-center sm:text-start">
-                <p className="font-extrabold text-ink">{x.t}</p>
-                <p className="mt-1 text-sm text-slate-500">{x.d}</p>
-              </div>
-            ))}
+          <div className="card reveal grid grid-cols-2 gap-px overflow-hidden bg-line shadow-xl shadow-sky/10 lg:grid-cols-4">
+            {t.trust.map((x, i) => {
+              const Icon = trustIcons[i];
+              return (
+                <div key={x.t} className="flex gap-3 bg-white p-4 max-sm:flex-col sm:items-center sm:gap-4 sm:p-5">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-ice/25 to-sky/25 text-sky max-sm:h-11 max-sm:w-11">
+                    <Icon width={24} height={24} />
+                  </span>
+                  <div>
+                    <p className="font-extrabold text-ink max-sm:text-[0.95rem]">{x.t}</p>
+                    <p className="mt-0.5 text-sm leading-snug text-slate-500 max-sm:text-[0.8rem]">{x.d}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* ---------------- SERVICES ---------------- */}
-      <section className="py-14 sm:py-20">
+      <section className="bg-dots py-10 sm:py-20">
         <div className="container-x">
           <SectionHead eyebrow={t.servicesSection.eyebrow} title={t.servicesSection.title} subtitle={t.servicesSection.subtitle} />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s) => (
               <ServiceCard key={s.slug} lang={lang} service={s} moreLabel={t.servicesSection.more} />
             ))}
-            <div className="card flex flex-col justify-center bg-gradient-to-br from-ink to-ink-2 p-6 text-white">
-              <h3 className="text-lg font-extrabold">{t.cta.title}</h3>
-              <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-wa mt-5 self-start">
-                <WhatsAppIcon width={20} height={20} />
-                {t.whatsapp}
-              </a>
-            </div>
           </div>
         </div>
       </section>
 
       {/* ---------------- WHY US ---------------- */}
-      <section className="bg-snow py-14 sm:py-20">
+      <section className="bg-snow py-10 sm:py-20">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
           <div>
             <span className="eyebrow">{t.why.eyebrow}</span>
             <h2 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{t.why.title}</h2>
             <div className="mt-8 space-y-5">
               {t.why.items.map(([h, d], i) => (
-                <div key={h} className="flex gap-4">
+                <div key={h} className="reveal flex gap-4">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink font-extrabold text-ice">{i + 1}</span>
                   <div>
                     <h3 className="font-extrabold">{h}</h3>
@@ -140,8 +143,28 @@ export default async function Home({ params }) {
         </div>
       </section>
 
+      {/* ---------------- STATS BAND (real numbers from our own data) ---------------- */}
+      <section className="hero-bg relative overflow-hidden py-12 text-white sm:py-14">
+        <div className="grid-lines absolute inset-0" aria-hidden="true" />
+        <div className="container-x relative">
+          <dl className="grid grid-cols-2 gap-y-8 text-center lg:grid-cols-4">
+            {[
+              ["24/7", pick(lang, { ar: "على مدار الساعة", en: "Always available", ur: "دن رات دستیاب" })],
+              [String(areas.length), pick(lang, { ar: "حياً نخدمه في جدة", en: "Jeddah areas covered", ur: "جدہ کے علاقوں میں خدمت" })],
+              [String(services.length), pick(lang, { ar: "خدمات متخصصة", en: "Specialist services", ur: "ماہر خدمات" })],
+              ["3", pick(lang, { ar: "لغات للتواصل", en: "Languages spoken", ur: "زبانوں میں رابطہ" })],
+            ].map(([n, label], i) => (
+              <div key={label} className={`px-3 ${i % 2 === 1 ? "border-s border-white/15" : ""} lg:border-s lg:border-white/15 lg:first:border-s-0`}>
+                <dt className="stat-number text-4xl font-extrabold sm:text-5xl" dir="ltr">{n}</dt>
+                <dd className="mt-2 text-sm font-semibold text-white/75">{label}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
       {/* ---------------- AREAS ---------------- */}
-      <section className="py-14 sm:py-20">
+      <section className="bg-fade py-10 sm:py-20">
         <div className="container-x">
           <SectionHead eyebrow={t.areasSection.eyebrow} title={t.areasSection.title} subtitle={t.areasSection.subtitle} />
           <div className="flex flex-wrap justify-center gap-3">
@@ -163,7 +186,7 @@ export default async function Home({ params }) {
 
       {/* ---------------- REVIEWS (only when real reviews exist) ---------------- */}
       {reviews.length > 0 && (
-        <section className="bg-snow py-14 sm:py-20">
+        <section className="bg-snow py-10 sm:py-20">
           <div className="container-x">
             <SectionHead eyebrow={t.reviewsSection.eyebrow} title={t.reviewsSection.title} />
             <ReviewsSlider
@@ -181,7 +204,7 @@ export default async function Home({ params }) {
       )}
 
       {/* ---------------- ABOUT (keyword-rich intro for search engines and visitors) ---------------- */}
-      <section className="bg-snow py-14 sm:py-20">
+      <section className="py-10 sm:py-20">
         <div className="container-x max-w-3xl">
           <h2 className="text-2xl font-extrabold leading-snug sm:text-3xl">
             {pick(lang, {
@@ -210,7 +233,7 @@ export default async function Home({ params }) {
       </section>
 
       {/* ---------------- FAQ ---------------- */}
-      <section className="py-14 sm:py-20">
+      <section className="bg-snow py-10 sm:py-20">
         <div className="container-x max-w-3xl">
           <SectionHead eyebrow={t.faq.eyebrow} title={t.faq.title} />
           <Faq items={homeFaqs} />
@@ -224,7 +247,7 @@ export default async function Home({ params }) {
           <h2 className="mx-auto max-w-2xl text-3xl font-extrabold leading-tight sm:text-4xl">{t.cta.title}</h2>
           <p className="mx-auto mt-3 max-w-xl text-white/75">{t.cta.subtitle}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-wa">
+            <a href={wa} target="_blank" rel="noopener noreferrer" title={t.contactWhatsapp} className="btn btn-wa">
               <WhatsAppIcon width={20} height={20} />
               {t.whatsapp}
             </a>

@@ -80,13 +80,6 @@ export default function Header({ lang, t, brand, phone, wa }) {
             <PhoneIcon width={16} height={16} />
             {t.call}
           </a>
-          <a
-            href={phone}
-            aria-label={t.call}
-            className="call-pulse grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-ice to-sky text-ink shadow-lg shadow-sky/30 transition active:scale-90 sm:hidden"
-          >
-            <PhoneIcon width={19} height={19} />
-          </a>
           <button
             type="button"
             aria-label={t.menu}
@@ -129,7 +122,7 @@ export default function Header({ lang, t, brand, phone, wa }) {
                 {label}
               </Link>
             ))}
-            <a href={wa} className="btn btn-wa mt-2">
+            <a href={wa} title={t.contactWhatsapp} className="btn btn-wa mt-2">
               <WhatsAppIcon width={20} height={20} />
               {t.whatsapp}
             </a>

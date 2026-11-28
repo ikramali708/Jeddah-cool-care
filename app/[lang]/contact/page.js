@@ -19,9 +19,9 @@ export async function generateMetadata({ params }) {
       ur: "رابطہ کریں | جدہ میں واٹس ایپ پر اے سی ٹیکنیشن بک کریں",
     }),
     description: pick(lang, {
-      ar: "تواصل مع مهران للتبريد والتكييف لحجز فني مكيفات أو ثلاجات أو غسالات في جدة. اتصل أو راسلنا على واتساب وأرسل المشكلة وموقعك. نعمل يومياً من 10 صباحاً إلى 10 مساءً.",
-      en: "Contact Mehran Cooling & AC to book an AC, refrigerator or washing machine technician in Jeddah. Call or WhatsApp us with the problem and your location. Open daily 10 AM to 10 PM.",
-      ur: "جدہ میں اے سی، فریج یا واشنگ مشین ٹیکنیشن بک کرنے کے لیے مہران کولنگ اینڈ اے سی سے رابطہ کریں۔ کال یا واٹس ایپ پر مسئلہ اور لوکیشن بھیجیں۔ روزانہ صبح 10 سے رات 10 بجے تک۔",
+      ar: "تواصل مع مهران للتبريد والتكييف لحجز فني مكيفات أو ثلاجات أو غسالات في جدة. اتصل أو راسلنا على واتساب وأرسل المشكلة وموقعك. نعمل على مدار الساعة 24/7.",
+      en: "Contact Mehran Cooling & AC to book an AC, refrigerator or washing machine technician in Jeddah. Call or WhatsApp us with the problem and your location. Open 24/7.",
+      ur: "جدہ میں اے سی، فریج یا واشنگ مشین ٹیکنیشن بک کرنے کے لیے مہران کولنگ اینڈ اے سی سے رابطہ کریں۔ کال یا واٹس ایپ پر مسئلہ اور لوکیشن بھیجیں۔ 24/7، چوبیس گھنٹے۔",
     }),
   });
 }

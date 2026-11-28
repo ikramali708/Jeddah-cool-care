@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { HomeIcon, GridIcon, ImageIcon, MailIcon, WhatsAppIcon } from "./Icons";
+import { HomeIcon, GridIcon, ImageIcon, PhoneIcon, WhatsAppIcon } from "./Icons";
+import { telLink } from "@/lib/site";
 
 // App-style bottom tab bar for phones / the installed PWA. Hidden on desktop.
 export default function MobileNav({ lang, t, wa }) {
@@ -40,7 +41,8 @@ export default function MobileNav({ lang, t, wa }) {
           href={wa}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={t.whatsapp}
+          aria-label={t.contactWhatsapp}
+          title={t.contactWhatsapp}
           className="relative flex flex-col items-center justify-end pb-2 text-[0.7rem] font-bold text-wa"
         >
           <span className="wa-pulse absolute -top-6 grid h-14 w-14 place-items-center rounded-full bg-wa text-white shadow-xl ring-4 ring-ink transition active:scale-90">
@@ -49,7 +51,10 @@ export default function MobileNav({ lang, t, wa }) {
           <span className="leading-none">{t.whatsapp}</span>
         </a>
         {tab("/gallery", t.nav.gallery, ImageIcon)}
-        {tab("/contact", t.nav.contact, MailIcon)}
+        <a href={telLink} aria-label={t.call} className="relative flex flex-col items-center justify-center gap-1 pt-2.5 text-[0.7rem] font-bold text-ice transition active:scale-95">
+          <PhoneIcon width={23} height={23} />
+          <span className="leading-none">{t.call}</span>
+        </a>
       </div>
     </nav>
   );

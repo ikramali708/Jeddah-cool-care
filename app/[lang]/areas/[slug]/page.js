@@ -52,7 +52,7 @@ export default async function AreaPage({ params }) {
     <>
       <PageHero title={c.h1} subtitle={c.sub}>
         <div className="flex flex-wrap gap-3">
-          <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-wa">
+          <a href={wa} target="_blank" rel="noopener noreferrer" title={t.contactWhatsapp} className="btn btn-wa">
             <WhatsAppIcon width={20} height={20} />
             {t.getQuote}
           </a>
@@ -112,7 +112,7 @@ export default async function AreaPage({ params }) {
             <div className="relative overflow-hidden rounded-3xl bg-ink p-7 text-white">
               <h3 className="text-xl font-extrabold">{t.cta.title}</h3>
               <p className="mt-2 text-sm text-white/70">{t.cta.subtitle}</p>
-              <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-wa mt-5 w-full">
+              <a href={wa} target="_blank" rel="noopener noreferrer" title={t.contactWhatsapp} className="btn btn-wa mt-5 w-full">
                 <WhatsAppIcon width={20} height={20} />
                 {t.whatsapp}
               </a>

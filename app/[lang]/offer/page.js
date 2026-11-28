@@ -35,7 +35,7 @@ export default async function OfferPage({ params }) {
         <p className="rise-3 mt-4 text-lg text-white/75">{t.offer.subtitle}</p>
 
         <div className="rise-3 mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
-          <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-wa !py-4 text-base">
+          <a href={wa} target="_blank" rel="noopener noreferrer" title={t.contactWhatsapp} className="btn btn-wa !py-4 text-base">
             <WhatsAppIcon width={22} height={22} />
             {t.whatsapp}
           </a>

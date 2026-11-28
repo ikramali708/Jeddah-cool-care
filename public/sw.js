@@ -1,7 +1,7 @@
 // Mehran Cooling & AC service worker.
 // - pages: network first, fall back to cached copy, then to /offline.html
 // - static files (icons, images, fonts, JS/CSS): cache first, refreshed in the background
-const VERSION = "jcc-v1";
+const VERSION = "jcc-v2";
 const PAGES = `${VERSION}-pages`;
 const STATIC = `${VERSION}-static`;
 

@@ -6,7 +6,9 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
 import MobileNav from "@/components/MobileNav";
+import TopBar from "@/components/TopBar";
 import PwaRegister from "@/components/PwaRegister";
+import WelcomeVoice from "@/components/WelcomeVoice";
 import { hasLocale, dirOf, ui, LOCALES } from "@/lib/i18n";
 import { site, telLink, waLink, areas, services } from "@/lib/site";
 import { buildMetadata, localBusinessJsonLd, websiteJsonLd } from "@/lib/seo";
@@ -48,7 +50,7 @@ export async function generateMetadata({ params }) {
     title: { default: title, template: `%s | ${site.name[lang]}` },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
     ...(site.googleVerification ? { verification: { google: site.googleVerification } } : {}),
-    icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
+    icons: { icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/icons/favicon-48.png", sizes: "48x48", type: "image/png" }, { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }], apple: "/icons/apple-touch-icon.png" },
     appleWebApp: { capable: true, title: site.name[lang], statusBarStyle: "black-translucent" },
     formatDetection: { telephone: false },
   };
@@ -62,12 +64,15 @@ export default async function RootLayout({ children, params }) {
   return (
     <html lang={lang} dir={dirOf(lang)} className={`${jakarta.variable} ${cairo.variable} ${nastaliq.variable}`}>
       <body className="flex min-h-screen flex-col">
+        <a href="#main" className="skip-link">{{ ar: "تخطي إلى المحتوى", en: "Skip to content", ur: "مواد پر جائیں" }[lang]}</a>
+        <TopBar lang={lang} />
         <Header lang={lang} t={t} brand={site.name[lang]} phone={telLink} wa={waLink(t.messages.generic)} />
-        <main className="flex-1 pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">{children}</main>
+        <main id="main" className="flex-1 pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">{children}</main>
         <Footer lang={lang} t={t} />
         <FloatingContact t={t} />
         <MobileNav lang={lang} t={t} wa={waLink(t.messages.generic)} />
         <PwaRegister />
+        <WelcomeVoice />
         {site.gaId && (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`} strategy="afterInteractive" />
