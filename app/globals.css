@@ -209,3 +209,12 @@ html[lang="ar"] .eyebrow {
 details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
 details[open] .chev { transform: rotate(180deg); }
+
+/* Header brand name: soft white -> ice gradient for a premium look */
+.brand-name {
+  background: linear-gradient(180deg, #ffffff 25%, #a5f3fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 8px rgba(34, 211, 238, 0.25));
+}

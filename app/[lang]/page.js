@@ -3,7 +3,7 @@ import HeroCarousel from "@/components/HeroCarousel";
 import ReviewsSlider from "@/components/ReviewsSlider";
 import { notFound } from "next/navigation";
 import { ui, hasLocale, pick } from "@/lib/i18n";
-import { site, services, areas, reviews, gallery, waLink, telLink } from "@/lib/site";
+import { site, services, areas, reviews, waLink, telLink } from "@/lib/site";
 import { faqJsonLd } from "@/lib/seo";
 import { Snowfall, SectionHead, ServiceCard, Faq } from "@/components/Parts";
 import { PhoneIcon, WhatsAppIcon, ArrowIcon, StarIcon, PinIcon, ServiceIcon } from "@/components/Icons";
@@ -193,9 +193,9 @@ export default async function Home({ params }) {
           <div className="mt-5 space-y-4 text-base leading-relaxed text-slate-700">
             <p>
               {pick(lang, {
-                ar: "جدة كول كير فريق متخصص في تصليح المكيفات في جدة: تصليح مكيفات، شحن فريون، غسيل وتنظيف المكيفات، وتركيب ونقل المكيفات بجميع أنواعها، سبليت وشباك وكاسيت ومركزي. كما نصلح الثلاجات والفريزرات والغسالات الأوتوماتيك في منزلك أو فيلتك أو محلك.",
-                en: "Jeddah Cool Care is a team of specialists in AC repair in Jeddah: AC repair, gas charging, AC cleaning, and installation and relocation of every type of AC, including split, window, cassette and central units. We also repair refrigerators, freezers and automatic washing machines at your home, villa or shop.",
-                ur: "جدہ کول کیئر جدہ میں اے سی کی مرمت کے ماہرین کی ٹیم ہے: اے سی کی مرمت، گیس چارجنگ، اے سی کی صفائی، اور ہر قسم کے اے سی، اسپلٹ، ونڈو، کیسٹ اور سینٹرل، کی انسٹالیشن اور منتقلی۔ ہم آپ کے گھر، ولا یا دکان میں فریج، فریزر اور آٹومیٹک واشنگ مشین کی مرمت بھی کرتے ہیں۔",
+                ar: "مهران للتبريد والتكييف فريق متخصص في تصليح المكيفات في جدة: تصليح مكيفات، شحن فريون، غسيل وتنظيف المكيفات، وتركيب ونقل المكيفات بجميع أنواعها، سبليت وشباك وكاسيت ومركزي. كما نصلح الثلاجات والفريزرات والغسالات الأوتوماتيك في منزلك أو فيلتك أو محلك.",
+                en: "Mehran Cooling & AC is a team of specialists in AC repair in Jeddah: AC repair, gas charging, AC cleaning, and installation and relocation of every type of AC, including split, window, cassette and central units. We also repair refrigerators, freezers and automatic washing machines at your home, villa or shop.",
+                ur: "مہران کولنگ اینڈ اے سی جدہ میں اے سی کی مرمت کے ماہرین کی ٹیم ہے: اے سی کی مرمت، گیس چارجنگ، اے سی کی صفائی، اور ہر قسم کے اے سی، اسپلٹ، ونڈو، کیسٹ اور سینٹرل، کی انسٹالیشن اور منتقلی۔ ہم آپ کے گھر، ولا یا دکان میں فریج، فریزر اور آٹومیٹک واشنگ مشین کی مرمت بھی کرتے ہیں۔",
               })}
             </p>
             <p>
@@ -241,26 +241,32 @@ export default async function Home({ params }) {
   );
 }
 
-/* Hero photo card: crops the team photo from /public/images/hero.jpg into a glowing, framed card */
+/* Hero photo card: framed, glowing slider of the 3 photos in /public/images (1.jpg, 2.jpg, 3.jpg) */
 function HeroVisual({ lang }) {
   const alt = pick(lang, {
-    ar: "فريق جدة كول كير مع سيارة الخدمة وأجهزة المكيفات والثلاجات في جدة",
-    en: "Jeddah Cool Care technicians with their service truck, AC unit and refrigerator in Jeddah",
-    ur: "جدہ کول کیئر کے ٹیکنیشن سروس ٹرک، اے سی اور فریج کے ساتھ جدہ میں",
+    ar: "فريق مهران للتبريد والتكييف مع سيارة الخدمة وأجهزة المكيفات والثلاجات في جدة",
+    en: "Mehran Cooling & AC technicians with their service truck, AC unit and refrigerator in Jeddah",
+    ur: "مہران کولنگ اینڈ اے سی کے ٹیکنیشن سروس ٹرک، اے سی اور فریج کے ساتھ جدہ میں",
   });
-  // first slide = team photo, then every photo from the gallery list in lib/site.js
+  // slides: only the 3 photos 1.jpg, 2.jpg, 3.jpg
   const slides = [
+    { src: "/images/1.jpg", alt, position: "object-[58%_50%]" },
     {
-      src: "/images/poster-services.jpg",
-      plain: true, // poster already has its own design: no dark overlay
+      src: "/images/2.jpg",
       alt: pick(lang, {
-        ar: "جدة كول كير: خدمات صيانة وتركيب المكيفات والأجهزة المنزلية في جدة",
-        en: "Jeddah Cool Care: AC and home appliance repair, maintenance and installation services in Jeddah",
-        ur: "جدہ کول کیئر: جدہ میں اے سی اور گھریلو آلات کی مرمت، مینٹیننس اور انسٹالیشن کی خدمات",
+        ar: "فنيو مهران للتبريد والتكييف ينزلون وحدة مكيف خارجية من سيارة الخدمة في جدة",
+        en: "Mehran Cooling & AC technicians unloading an AC outdoor unit from the service truck in Jeddah",
+        ur: "مہران کولنگ اینڈ اے سی کے ٹیکنیشن جدہ میں سروس ٹرک سے اے سی کا آؤٹ ڈور یونٹ اتارتے ہوئے",
       }),
     },
-    { src: "/images/hero.jpg", alt, position: "object-right" },
-    ...gallery.map((g) => ({ src: g.src, alt: g.alt[lang] })),
+    {
+      src: "/images/3.jpg",
+      alt: pick(lang, {
+        ar: "فني مهران للتبريد والتكييف يركّب مكيف سبليت داخل منزل في جدة",
+        en: "Mehran Cooling & AC technician installing a split AC inside a home in Jeddah",
+        ur: "مہران کولنگ اینڈ اے سی کا ٹیکنیشن جدہ میں گھر کے اندر اسپلٹ اے سی انسٹال کرتے ہوئے",
+      }),
+    },
   ];
   return (
     <div className="relative mx-auto w-full max-w-lg lg:max-w-none">

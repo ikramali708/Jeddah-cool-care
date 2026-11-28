@@ -19,9 +19,9 @@ export async function generateMetadata({ params }) {
       ur: "رابطہ کریں | جدہ میں واٹس ایپ پر اے سی ٹیکنیشن بک کریں",
     }),
     description: pick(lang, {
-      ar: "تواصل مع جدة كول كير لحجز فني مكيفات أو ثلاجات أو غسالات في جدة. اتصل أو راسلنا على واتساب وأرسل المشكلة وموقعك. نعمل يومياً من 10 صباحاً إلى 10 مساءً.",
-      en: "Contact Jeddah Cool Care to book an AC, refrigerator or washing machine technician in Jeddah. Call or WhatsApp us with the problem and your location. Open daily 10 AM to 10 PM.",
-      ur: "جدہ میں اے سی، فریج یا واشنگ مشین ٹیکنیشن بک کرنے کے لیے جدہ کول کیئر سے رابطہ کریں۔ کال یا واٹس ایپ پر مسئلہ اور لوکیشن بھیجیں۔ روزانہ صبح 10 سے رات 10 بجے تک۔",
+      ar: "تواصل مع مهران للتبريد والتكييف لحجز فني مكيفات أو ثلاجات أو غسالات في جدة. اتصل أو راسلنا على واتساب وأرسل المشكلة وموقعك. نعمل يومياً من 10 صباحاً إلى 10 مساءً.",
+      en: "Contact Mehran Cooling & AC to book an AC, refrigerator or washing machine technician in Jeddah. Call or WhatsApp us with the problem and your location. Open daily 10 AM to 10 PM.",
+      ur: "جدہ میں اے سی، فریج یا واشنگ مشین ٹیکنیشن بک کرنے کے لیے مہران کولنگ اینڈ اے سی سے رابطہ کریں۔ کال یا واٹس ایپ پر مسئلہ اور لوکیشن بھیجیں۔ روزانہ صبح 10 سے رات 10 بجے تک۔",
     }),
   });
 }
@@ -35,7 +35,7 @@ export default async function ContactPage({ params }) {
       { id: `call${i}`, icon: PhoneIcon, label: t.call, value: <span dir="ltr">{displayPhone(n)}</span>, href: `tel:${n}` },
       { id: `wa${i}`, icon: WhatsAppIcon, label: t.whatsapp, value: <span dir="ltr">{displayPhone(n)}</span>, href: waLink(t.messages.generic, n), ext: true },
     ]),
-    ...(site.social.snapchat ? [{ icon: SnapIcon, label: "Snapchat", value: "@jeddahcoolcare", href: site.social.snapchat, ext: true }] : []),
+    ...(site.social.snapchat ? [{ icon: SnapIcon, label: "Snapchat", value: "@Mehrantabreedtakeef", href: site.social.snapchat, ext: true }] : []),
     { icon: ClockIcon, label: t.pageContact.hours, value: site.hours[lang] },
     { icon: PinIcon, label: t.pageContact.address, value: site.address[lang], href: site.social.googleMaps || undefined, ext: true },
   ];

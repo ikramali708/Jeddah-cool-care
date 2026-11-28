@@ -1,8 +1,8 @@
 import { site, services, areas, LOCALES } from "@/lib/site";
 
-// lastModified = build time, so search engines see a fresh date after every deploy
+// lastModified = site.contentUpdated (bump it in lib/site.js when content really changes)
 export default function sitemap() {
-  const lastModified = new Date();
+  const lastModified = new Date(site.contentUpdated);
   const pages = [
     ["", 1, "weekly"],
     ["/services", 0.9, "monthly"],

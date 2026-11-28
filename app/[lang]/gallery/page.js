@@ -18,9 +18,9 @@ export async function generateMetadata({ params }) {
       ur: "ہمارا کام | جدہ میں اے سی اور فریج کی مرمت و انسٹالیشن کی تصاویر",
     }),
     description: pick(lang, {
-      ar: "صور من أعمالنا في صيانة وتصليح وتركيب المكيفات والثلاجات والغسالات في جدة بأيدي فنيي جدة كول كير.",
-      en: "Photos of our AC repair, installation and refrigerator service work in Jeddah by the Jeddah Cool Care team.",
-      ur: "جدہ کول کیئر کی ٹیم کے ہاتھوں جدہ میں اے سی، فریج اور واشنگ مشین کی مرمت اور انسٹالیشن کے کام کی تصاویر۔",
+      ar: "صور من أعمالنا في صيانة وتصليح وتركيب المكيفات والثلاجات والغسالات في جدة بأيدي فنيي مهران للتبريد والتكييف.",
+      en: "Photos of our AC repair, installation and refrigerator service work in Jeddah by the Mehran Cooling & AC team.",
+      ur: "مہران کولنگ اینڈ اے سی کی ٹیم کے ہاتھوں جدہ میں اے سی، فریج اور واشنگ مشین کی مرمت اور انسٹالیشن کے کام کی تصاویر۔",
     }),
   });
 }

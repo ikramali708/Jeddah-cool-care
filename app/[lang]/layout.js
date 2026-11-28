@@ -1,5 +1,6 @@
 import { Plus_Jakarta_Sans, Cairo, Noto_Nastaliq_Urdu } from "next/font/google";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 import "../globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -46,7 +47,8 @@ export async function generateMetadata({ params }) {
     ...buildMetadata({ lang, title, description }),
     title: { default: title, template: `%s | ${site.name[lang]}` },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
-    icons: { icon: "/icon.svg", apple: "/icons/apple-touch-icon.png" },
+    ...(site.googleVerification ? { verification: { google: site.googleVerification } } : {}),
+    icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
     appleWebApp: { capable: true, title: site.name[lang], statusBarStyle: "black-translucent" },
     formatDetection: { telephone: false },
   };
@@ -66,6 +68,14 @@ export default async function RootLayout({ children, params }) {
         <FloatingContact t={t} />
         <MobileNav lang={lang} t={t} wa={waLink(t.messages.generic)} />
         <PwaRegister />
+        {site.gaId && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`} strategy="afterInteractive" />
+            <Script id="ga-init" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${site.gaId}');`}
+            </Script>
+          </>
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd(lang, areas, services)) }}

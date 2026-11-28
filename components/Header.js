@@ -28,11 +28,20 @@ export default function Header({ lang, t, brand, phone, wa }) {
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-ink/85 backdrop-blur-xl" style={{ paddingTop: "env(safe-area-inset-top)" }}>
       <div className="container-x flex h-[4.5rem] items-center justify-between gap-4">
-        <Link href={`/${lang}`} className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <Logo size={54} id="jaf-h" />
+        <Link href={`/${lang}`} className="group flex items-center gap-3 sm:gap-3.5" onClick={() => setOpen(false)} aria-label={brand}>
+          <span className="relative shrink-0">
+            <span className="absolute -inset-1.5 rounded-[1.1rem] bg-gradient-to-br from-ice/60 via-sky/30 to-transparent opacity-70 blur-md transition group-hover:opacity-100" aria-hidden="true" />
+            <span className="relative block rounded-[0.95rem] bg-gradient-to-br from-ice via-white to-sky p-[2px] shadow-lg shadow-sky/30">
+              <Logo size={50} />
+            </span>
+          </span>
+          <span className="h-9 w-px bg-gradient-to-b from-transparent via-white/30 to-transparent max-sm:hidden" aria-hidden="true" />
           <span className="flex flex-col leading-none">
-            <span className="text-[1.4rem] font-extrabold tracking-wide text-white sm:text-[1.55rem]">{brand.split(" ")[0]}</span>
-            <span className="mt-1.5 text-[0.8rem] font-bold uppercase tracking-[0.24em] text-ice sm:text-[0.9rem] sm:tracking-[0.28em]">{brand.split(" ").slice(1).join(" ")}</span>
+            <span className="brand-name text-[1.45rem] font-extrabold tracking-wide sm:text-[1.7rem]">{brand.split(" ")[0]}</span>
+            <span className="mt-1.5 flex items-center gap-2">
+              <span className="h-[2px] w-4 rounded-full bg-gradient-to-r from-ice to-sky max-sm:hidden" aria-hidden="true" />
+              <span className={`text-[0.72rem] font-bold text-ice/90 sm:text-[0.82rem] ${lang === "en" ? "uppercase tracking-[0.2em] sm:tracking-[0.26em]" : ""}`}>{brand.split(" ").slice(1).join(" ")}</span>
+            </span>
           </span>
         </Link>
 
