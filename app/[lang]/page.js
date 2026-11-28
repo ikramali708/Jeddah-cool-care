@@ -6,6 +6,7 @@ import { ui, hasLocale, pick } from "@/lib/i18n";
 import { site, services, areas, reviews, waLink, telLink } from "@/lib/site";
 import { faqJsonLd } from "@/lib/seo";
 import { Snowfall, SectionHead, ServiceCard, Faq } from "@/components/Parts";
+import ContactForm from "@/components/ContactForm";
 import { PhoneIcon, WhatsAppIcon, ArrowIcon, StarIcon, PinIcon, ServiceIcon, ClockIcon, CheckIcon } from "@/components/Icons";
 
 const trustIcons = [ClockIcon, CheckIcon, (p) => <ServiceIcon name="install" {...p} />, StarIcon];
@@ -61,7 +62,7 @@ export default async function Home({ params }) {
             </ul>
           </div>
 
-          <div className="lg:order-none lg:-mt-10">
+          <div className="max-lg:mt-8 lg:order-none lg:-mt-10">
             <HeroVisual lang={lang} />
           </div>
         </div>
@@ -80,7 +81,7 @@ export default async function Home({ params }) {
                   </span>
                   <div>
                     <p className="font-extrabold text-ink max-sm:text-[0.95rem]">{x.t}</p>
-                    <p className="mt-0.5 text-sm leading-snug text-slate-500 max-sm:text-[0.8rem]">{x.d}</p>
+                    <p className="mt-0.5 text-sm leading-snug text-slate-600 max-sm:text-[0.8rem]">{x.d}</p>
                   </div>
                 </div>
               );
@@ -98,6 +99,39 @@ export default async function Home({ params }) {
               <ServiceCard key={s.slug} lang={lang} service={s} moreLabel={t.servicesSection.more} />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ---------------- QUICK BOOKING ---------------- */}
+      <section className="bg-snow py-10 sm:py-20">
+        <div className="container-x grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+          <div>
+            <span className="eyebrow">{pick(lang, { ar: "احجز الآن", en: "Book now", ur: "ابھی بک کریں" })}</span>
+            <h2 className="mt-2 text-[1.65rem] font-extrabold leading-tight tracking-tight text-ink sm:text-4xl">
+              {pick(lang, { ar: "احجز فنياً في أقل من دقيقة", en: "Book a technician in under a minute", ur: "ایک منٹ سے کم میں ٹیکنیشن بک کریں" })}
+            </h2>
+            <span className="section-bar" aria-hidden="true" />
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              {pick(lang, {
+                ar: "اكتب اسمك ورقم جوالك ووصف المشكلة، وسيفتح واتساب برسالة جاهزة للإرسال. نرد عليك بسرعة ونحدد موعد الزيارة.",
+                en: "Enter your name, phone number and the problem. WhatsApp opens with your message ready to send, and we reply quickly to confirm the visit.",
+                ur: "اپنا نام، فون نمبر اور مسئلہ لکھیں۔ واٹس ایپ آپ کے تیار پیغام کے ساتھ کھل جائے گا اور ہم جلد جواب دے کر وزٹ کا وقت طے کریں گے۔",
+              })}
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href={telLink} className="btn btn-call">
+                <PhoneIcon width={20} height={20} />
+                {t.call}
+              </a>
+            </div>
+          </div>
+          <ContactForm
+            lang={lang}
+            t={t}
+            brand={site.name[lang]}
+            whatsapp={site.whatsapp}
+            services={services.map((x) => x[lang].title.replace(/ in Jeddah| في جدة/, ""))}
+          />
         </div>
       </section>
 
@@ -180,6 +214,24 @@ export default async function Home({ params }) {
               {t.areasSection.all}
               <ArrowIcon width={18} height={18} className="rtl:rotate-180" />
             </Link>
+          </div>
+          <div className="card mx-auto mt-10 max-w-4xl overflow-hidden shadow-xl shadow-sky/10">
+            <iframe
+              title={pick(lang, { ar: "خريطة جدة", en: "Map of Jeddah", ur: "جدہ کا نقشہ" })}
+              src="https://www.google.com/maps?q=Jeddah,+Saudi+Arabia&z=11&output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="h-64 w-full border-0 sm:h-80"
+            />
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-white px-5 py-3">
+              <span className="flex items-center gap-2 text-sm font-bold text-ink">
+                <PinIcon width={18} height={18} className="text-sky" />
+                {pick(lang, { ar: "جدة، المملكة العربية السعودية", en: "Jeddah, Saudi Arabia", ur: "جدہ، سعودی عرب" })}
+              </span>
+              <a href="https://www.google.com/maps/search/?api=1&query=Jeddah+Saudi+Arabia" target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-sky hover:underline">
+                {pick(lang, { ar: "افتح في خرائط جوجل", en: "Open in Google Maps", ur: "گوگل میپس میں کھولیں" })}
+              </a>
+            </div>
           </div>
         </div>
       </section>

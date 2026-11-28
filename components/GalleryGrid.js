@@ -15,7 +15,7 @@ export default function GalleryGrid({ items, lang, labels }) {
               <div>
                 <ServiceIcon name={it.icon} width={34} height={34} className="mx-auto text-sky/70" />
                 <p className="mt-3 text-sm font-bold text-ink/70">{it.label}</p>
-                <p className="text-xs text-slate-400">{labels.placeholder}</p>
+                <p className="text-xs text-slate-500">{labels.placeholder}</p>
               </div>
             </div>
           );

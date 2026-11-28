@@ -5,6 +5,7 @@ import "../globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
+import BackToTop from "@/components/BackToTop";
 import MobileNav from "@/components/MobileNav";
 import TopBar from "@/components/TopBar";
 import PwaRegister from "@/components/PwaRegister";
@@ -70,6 +71,7 @@ export default async function RootLayout({ children, params }) {
         <main id="main" className="flex-1 pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">{children}</main>
         <Footer lang={lang} t={t} />
         <FloatingContact t={t} />
+        <BackToTop lang={lang} />
         <MobileNav lang={lang} t={t} wa={waLink(t.messages.generic)} />
         <PwaRegister />
         <WelcomeVoice />

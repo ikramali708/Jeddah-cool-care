@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ServiceIcon, ArrowIcon, ChevronIcon, SnowIcon, CheckIcon } from "./Icons";
 
 /* Decorative falling snowflakes (pure CSS, hidden from screen readers) */
@@ -26,7 +27,7 @@ export function SectionHead({ eyebrow, title, subtitle, light = false, center = 
   return (
     <div className={`mx-auto mb-8 max-w-2xl sm:mb-12 ${center ? "text-center" : ""}`}>
       <span className="eyebrow">{eyebrow}</span>
-      <h2 className={`mt-2 text-[1.65rem] font-extrabold leading-tight tracking-tight sm:text-4xl ${light ? "text-white" : "text-ink"}`}>
+      <h2 className={`mt-2 text-[1.65rem] font-extrabold leading-tight tracking-tight sm:text-[2.6rem] ${light ? "text-white" : "text-ink"}`}>
         {title}
       </h2>
       <span className={`section-bar ${center ? "mx-auto" : ""}`} aria-hidden="true" />
@@ -38,14 +39,23 @@ export function SectionHead({ eyebrow, title, subtitle, light = false, center = 
 export function ServiceCard({ lang, service, moreLabel }) {
   const c = service[lang];
   return (
-    <Link href={`/${lang}/services/${service.slug}`} className="card card-hover reveal group flex p-6 max-sm:items-center max-sm:gap-4 max-sm:p-4 sm:flex-col">
-      <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-ice/25 to-sky/25 text-sky max-sm:h-12 max-sm:w-12">
+    <Link href={`/${lang}/services/${service.slug}`} className="card card-hover reveal group relative flex overflow-hidden p-6 max-sm:items-center max-sm:gap-4 max-sm:p-4 sm:flex-col">
+      <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-ice to-sky transition-transform duration-300 group-hover:scale-x-100 rtl:origin-right" aria-hidden="true" />
+      {service.image && (
+        <span className="relative -mx-6 -mt-6 mb-5 block aspect-[16/9] overflow-hidden max-sm:hidden">
+          <Image src={service.image} alt="" fill sizes="(max-width: 1024px) 50vw, 33vw" className="object-cover transition duration-500 group-hover:scale-105" />
+        </span>
+      )}
+      <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-ice/25 to-sky/25 text-sky transition group-hover:from-ice group-hover:to-sky group-hover:text-white max-sm:h-12 max-sm:w-12">
         <ServiceIcon name={service.icon} width={28} height={28} />
       </span>
       <div className="flex min-w-0 flex-1 flex-col">
         <h3 className="text-lg font-extrabold leading-snug max-sm:text-[1.02rem] sm:mt-5">{c.title}</h3>
         <p className="mt-1 flex-1 text-sm leading-relaxed text-slate-600 max-sm:line-clamp-2 sm:mt-2">{c.short}</p>
       </div>
+      {service.priceFrom?.[lang] && (
+        <span className="mt-3 inline-flex w-fit items-center rounded-full bg-ice/20 px-3 py-1 text-xs font-extrabold text-ink max-sm:hidden">{service.priceFrom[lang]}</span>
+      )}
       <ArrowIcon width={20} height={20} className="shrink-0 text-sky sm:hidden rtl:rotate-180" />
       <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-sky max-sm:hidden">
         {moreLabel}
